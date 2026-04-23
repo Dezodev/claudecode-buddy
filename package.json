@@ -1,0 +1,74 @@
+{
+  "name": "claudecode-buddy",
+  "displayName": "Claude Code Buddy",
+  "description": "Enhanced VS Code integration for Claude Code — status bar, notifications, and more",
+  "version": "0.1.0",
+  "publisher": "dezodev",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["claude", "anthropic", "ai", "claude-code"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudecodeBuddy.installHooks",
+        "title": "Claude Code Buddy: Install Hooks into Claude Code"
+      },
+      {
+        "command": "claudecodeBuddy.removeHooks",
+        "title": "Claude Code Buddy: Remove Hooks from Claude Code"
+      },
+      {
+        "command": "claudecodeBuddy.showStatus",
+        "title": "Claude Code Buddy: Show Current Status"
+      },
+      {
+        "command": "claudecodeBuddy.testNotification",
+        "title": "Claude Code Buddy: Test Notifications"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Code Buddy",
+      "properties": {
+        "claudecodeBuddy.enableStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Claude Code status in the VS Code status bar"
+        },
+        "claudecodeBuddy.enableNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Send system notifications when Claude needs attention or finishes a task"
+        },
+        "claudecodeBuddy.notificationSound": {
+          "type": "boolean",
+          "default": false,
+          "description": "Play a sound with system notifications (macOS only)"
+        },
+        "claudecodeBuddy.statusBarPriority": {
+          "type": "number",
+          "default": 10,
+          "description": "Priority of the status bar item (higher = more to the left)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.3.0"
+  }
+}
